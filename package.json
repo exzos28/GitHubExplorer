@@ -57,6 +57,8 @@
     "web": "expo start --web",
     "test": "jest",
     "perf": "reassure",
+    "perf:monitor": "scripts/perf-trace.sh",
+    "perf:chart": "python3 scripts/perf-chart.py",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "typecheck:e2e": "tsc --noEmit -p e2e/tsconfig.json",
