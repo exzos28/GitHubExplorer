@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useUnistyles } from 'react-native-unistyles';
 
+import { linking } from './src/app/navigation/linking';
 import { RootNavigator } from './src/app/navigation/RootNavigator';
 import { getNavigationTheme } from './src/app/navigation/theme';
 import { GithubApiError } from './src/entities/repo/api';
@@ -52,7 +53,7 @@ export default function App() {
         persistOptions={{ persister, maxAge: 24 * 60 * 60 * 1000 }}
       >
         <SafeAreaProvider>
-          <NavigationContainer theme={getNavigationTheme(isDark ? 'dark' : 'light')}>
+          <NavigationContainer linking={linking} theme={getNavigationTheme(isDark ? 'dark' : 'light')}>
             <RootNavigator />
           </NavigationContainer>
           <StatusBar style={isDark ? 'light' : 'dark'} />

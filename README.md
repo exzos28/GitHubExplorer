@@ -4,7 +4,7 @@ Search GitHub repositories and view details, built with Expo (managed workflow) 
 
 ## Setup
 
-Requires Node.js ≥ 22.13. Uses Yarn (Berry, `node-modules` linker — see `.yarnrc.yml`).
+Requires Node.js ≥ 26. Uses Yarn (Berry, `node-modules` linker — see `.yarnrc.yml`).
 
 ```bash
 yarn install
@@ -34,23 +34,18 @@ GitHub's Search API never returns more than 1000 results total, regardless of `t
 
 ## Performance
 
-- FlashList avoids the full re-mount cost `FlatList` pays per cell on scroll.
-- Unistyles compiles style objects ahead of time rather than on every re-render.
-- Search input is debounced (300ms) before it reaches the query layer, so typing doesn't spam the GitHub API or trigger a request per keystroke.
-- React Query caches by `['repos', 'search', query]`, so navigating to a repo's details and back does not refetch the list.
-- Cold start is measured via `@shopify/react-native-performance` (see table above); in dev builds the time-to-interactive for the Search screen is logged to the console on every app launch (`[perf] Search interactive in …ms`).
-
-_Screenshots / React Native DevTools render profiling and an actual on-device TTI number: not captured in this environment (no device/simulator available) — see "What I'd improve" below._
+See [docs/PERFORMANCE.md](docs/PERFORMANCE.md) — render/list optimizations, cold-start measurement, FPS/memory tracing via Perfetto, and Reassure performance regression tests.
 
 ## What I'd improve with more time
 
 - i18n
 - Storybook with snapshot tests
-- Performance regression tests with [Reassure](https://github.com/callstack/reassure)
-- Code viewer for the repository
+- Wire [Reassure](https://github.com/callstack/reassure) into CI to compare PR branch against `main` (currently local-only, see Testing)
+- Code viewer screen — file tree browsing and source code viewing for a repository
 - Raw error normalization (`GitHub API responded with 403` → `Request limit reached`)
 - Mock server for Detox e2e tests
 - Crash reporting / observability (Sentry)
+- iOS build/release pipeline (currently Android-only)
 - Feature flags / remote config for staged rollouts
 
 ## Testing
@@ -64,6 +59,8 @@ yarn lint          # eslint
 # e2e (Detox) — requires a running Android emulator or iOS simulator
 yarn e2e:build:android && yarn e2e:test:android
 yarn e2e:build:ios && yarn e2e:test:ios
+
+yarn perf # performance regression tests (Reassure), *.perf-test.tsx files
 ```
 
 ## CI/CD

@@ -3,6 +3,7 @@
     "name": "GitHubExplorer",
     "slug": "GitHubExplorer",
     "version": "1.0.0",
+    "scheme": "githubexplorer",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
