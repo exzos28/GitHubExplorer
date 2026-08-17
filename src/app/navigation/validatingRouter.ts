@@ -20,7 +20,7 @@ function getNavigatePayload(action: NavigationAction): NavigatePayload | undefin
   return typeof payload.name === 'string' ? (payload as NavigatePayload) : undefined;
 }
 
-function resolvePayload({ name, params }: NavigatePayload): NavigatePayload {
+export function resolvePayload({ name, params }: NavigatePayload): NavigatePayload {
   const schema = getSchemaForRoute(name);
   if (!schema) return { name, params };
 
