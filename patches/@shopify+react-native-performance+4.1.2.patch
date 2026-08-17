@@ -1,0 +1,13 @@
+diff --git a/node_modules/@shopify/react-native-performance/android/src/main/kotlin/com/shopify/reactnativeperformance/PerformanceMarker.kt b/node_modules/@shopify/react-native-performance/android/src/main/kotlin/com/shopify/reactnativeperformance/PerformanceMarker.kt
+index 0000000..0000000 100644
+--- a/node_modules/@shopify/react-native-performance/android/src/main/kotlin/com/shopify/reactnativeperformance/PerformanceMarker.kt
++++ b/node_modules/@shopify/react-native-performance/android/src/main/kotlin/com/shopify/reactnativeperformance/PerformanceMarker.kt
+@@ -126,7 +126,7 @@
+                 "onRenderComplete",
+                 MapBuilder.of(
+                         "registrationName", "onRenderComplete")
+-        ).build();
++        ).build().toMutableMap();
+     }
+ 
+     override fun getName() = "PerformanceMarker"
